@@ -1141,7 +1141,7 @@ public class AutoMapperProcessor extends AbstractProcessor {
 
     private List<AutoMappingMetadata> deduplicateRecordFieldMappingMetadata(final TypeElement autoMapperEle,
         final List<AutoMappingMetadata> list) {
-        if (!"RECORD".equals(autoMapperEle.getKind().name())) {
+        if (!isRecordType(autoMapperEle)) {
             return list;
         }
 
@@ -1213,11 +1213,7 @@ public class AutoMapperProcessor extends AbstractProcessor {
         }
 
         AutoMappingMetadata metadata = new AutoMappingMetadata();
-        String elementName = ele.getSimpleName().toString();
-
-        if (ele.getKind() == ElementKind.METHOD) {
-            elementName = ObjectUtils.defaultIfNull(StrUtil.getGeneralField(elementName), elementName);
-        }
+        String elementName = resolveMappingElementName(ele);
 
         if (StrUtil.isNotEmpty(autoMappingGem.source().get())) {
             metadata.setSource(autoMappingGem.source().get());
@@ -1247,6 +1243,22 @@ public class AutoMapperProcessor extends AbstractProcessor {
         metadata.setNullValuePropertyMappingStrategy(autoMappingGem.nullValuePropertyMappingStrategy().getValue());
         metadata.setMappingControl(transToClassName(autoMappingGem.mappingControl().getValue()));
         return metadata;
+    }
+
+    /**
+     * Resolve the property name used as the default {@code @AutoMapping} source/target.
+     * Record accessors are named after the component itself, so JavaBean prefixes must not be stripped.
+     */
+    private String resolveMappingElementName(Element ele) {
+        String elementName = ele.getSimpleName().toString();
+        if (ele.getKind() != ElementKind.METHOD || isRecordType(ele.getEnclosingElement())) {
+            return elementName;
+        }
+        return ObjectUtils.defaultIfNull(StrUtil.getGeneralField(elementName), elementName);
+    }
+
+    private boolean isRecordType(Element element) {
+        return element != null && "RECORD".equals(element.getKind().name());
     }
 
     private ClassName transToClassName(Supplier<Class<?>> classSupplier) {
