@@ -58,19 +58,23 @@ fotter:
 <dependency>
     <groupId>io.github.linpeilie</groupId>
     <artifactId>mapstruct-plus-spring-boot-starter</artifactId>
-    <version>1.5.4</version>
+    <version>1.5.5</version>
 </dependency>
 ```
 
 - gradle
 
 ```groovy
-implementation group: 'io.github.linpeilie', name: 'mapstruct-plus-spring-boot-starter', version: '1.5.4'
+implementation group: 'io.github.linpeilie', name: 'mapstruct-plus-spring-boot-starter', version: '1.5.5'
 ```
 
 Spring Boot 4 (JDK 17 or newer) uses `mapstruct-plus-spring-boot4-starter` at the same version. Do not combine it with the starter above. See [Install](/en/introduction/install.html).
 
 ## Change Log
+
+### 1.5.5
+
+- fix [#182](https://github.com/linpeilie/mapstruct-plus/issues/182) : Fixed duplicate target-property mappings when `@AutoMapping` is used on record components whose names start with `set`, `is`, or `get`. Record accessors now keep the component name instead of stripping JavaBean prefixes, so MapStruct compilation succeeds;
 
 ### 1.5.4
 
