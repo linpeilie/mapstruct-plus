@@ -6,6 +6,10 @@ category:
 description: MapStructPlus release log
 ---
 
+### 1.5.6
+
+- The release workflow now builds with JDK 17 and publishes `mapstruct-plus-spring-boot4-starter` to Maven Central with the release;
+
 ### 1.5.5
 
 - fix [#182](https://github.com/linpeilie/mapstruct-plus/issues/182) : Fixed duplicate target-property mappings when `@AutoMapping` is used on record components whose names start with `set`, `is`, or `get`. Record accessors now keep the component name instead of stripping JavaBean prefixes, so MapStruct compilation succeeds;

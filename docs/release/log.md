@@ -7,6 +7,10 @@ description: MapStructPlus release log
 ---
 
 
+### 1.5.6
+
+- 发布工作流改为使用 JDK 17 构建，将 `mapstruct-plus-spring-boot4-starter` 随版本发布到 Maven Central；
+
 ### 1.5.5
 
 - fix [#182](https://github.com/linpeilie/mapstruct-plus/issues/182) : 修复 record 字段名以 `set` / `is` / `get` 开头时，`@AutoMapping` 将 accessor 名按 JavaBean 前缀裁剪，从而生成重复目标属性映射并导致 MapStruct 编译失败的问题；

@@ -1,37 +1,54 @@
 name: Release
 
-# Run workflow on commits to the `master` branch
 on:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   publish:
-
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
 
-      - name: Set up JDK 8 for deploy to Sonatype
+      # JDK 17 activates the spring-boot4 profile so the Boot 4 starter is built and published.
+      # Legacy modules keep their Java 8 source/target.
+      - name: Set up JDK 17 for deploy to Maven Central
         uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: '8'
+          java-version: '17'
           server-id: central
           server-username: MAVEN_USERNAME
           server-password: MAVEN_CENTRAL_TOKEN
           gpg-private-key: ${{ secrets.GPG_SECRET }}
           gpg-passphrase: MAVEN_GPG_PASSPHRASE
+          cache: maven
+
+      - name: Confirm the reactor includes the Boot 4 starter
+        shell: bash
+        run: |
+          set -euo pipefail
+          output="$(mvn -B -ntp validate)"
+          printf '%s\n' "$output"
+          if ! grep -q "mapstruct-plus-spring-boot4-starter" <<<"$output"; then
+            echo "Release reactor is missing mapstruct-plus-spring-boot4-starter" >&2
+            exit 1
+          fi
 
       - name: Build with Maven
-        run: mvn -B package --file pom.xml
-
-      - name: Prepare Maven environnement with Java 17 for deployment to Sonatype
-        run: export MAVEN_OPTS="--add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.base/java.lang.reflect=ALL-UNNAMED --add-opens=java.base/java.text=ALL-UNNAMED --add-opens=java.desktop/java.awt.font=ALL-UNNAMED"
+        run: mvn -B -ntp package --file pom.xml
 
       - name: Publish to Apache Maven Central
-        run: mvn deploy -Pdeploy
+        run: mvn -B -ntp deploy -Pdeploy
         env:
           MAVEN_USERNAME: ${{ secrets.NEXUS_USERNAME }}
           MAVEN_CENTRAL_TOKEN: ${{ secrets.NEXUS_PASSWORD }}
           MAVEN_GPG_PASSPHRASE: ${{ secrets.GPG_PASSWORD }}
+          MAVEN_OPTS: >-
+            --add-opens=java.base/java.util=ALL-UNNAMED
+            --add-opens=java.base/java.lang.reflect=ALL-UNNAMED
+            --add-opens=java.base/java.text=ALL-UNNAMED
+            --add-opens=java.desktop/java.awt.font=ALL-UNNAMED

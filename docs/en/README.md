@@ -58,19 +58,23 @@ fotter:
 <dependency>
     <groupId>io.github.linpeilie</groupId>
     <artifactId>mapstruct-plus-spring-boot-starter</artifactId>
-    <version>1.5.5</version>
+    <version>1.5.6</version>
 </dependency>
 ```
 
 - gradle
 
 ```groovy
-implementation group: 'io.github.linpeilie', name: 'mapstruct-plus-spring-boot-starter', version: '1.5.5'
+implementation group: 'io.github.linpeilie', name: 'mapstruct-plus-spring-boot-starter', version: '1.5.6'
 ```
 
 Spring Boot 4 (JDK 17 or newer) uses `mapstruct-plus-spring-boot4-starter` at the same version. Do not combine it with the starter above. See [Install](/en/introduction/install.html).
 
 ## Change Log
+
+### 1.5.6
+
+- The release workflow now builds with JDK 17 and publishes `mapstruct-plus-spring-boot4-starter` to Maven Central with the release;
 
 ### 1.5.5
 

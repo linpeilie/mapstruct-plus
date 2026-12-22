@@ -61,19 +61,23 @@ footer:
 <dependency>
     <groupId>io.github.linpeilie</groupId>
     <artifactId>mapstruct-plus-spring-boot-starter</artifactId>
-    <version>1.5.5</version>
+    <version>1.5.6</version>
 </dependency>
 ```
 
 - gradle
 
 ```groovy
-implementation group: 'io.github.linpeilie', name: 'mapstruct-plus-spring-boot-starter', version: '1.5.5'
+implementation group: 'io.github.linpeilie', name: 'mapstruct-plus-spring-boot-starter', version: '1.5.6'
 ```
 
 Spring Boot 4（JDK 17 及以上）请改用同版本的 `mapstruct-plus-spring-boot4-starter`，不要与上面的 starter 同时引入。详见 [安装](/introduction/install.md)。
 
 ## 更新日志
+
+### 1.5.6
+
+- 发布工作流改为使用 JDK 17 构建，将 `mapstruct-plus-spring-boot4-starter` 随版本发布到 Maven Central；
 
 ### 1.5.5
 
