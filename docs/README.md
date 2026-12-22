@@ -61,19 +61,23 @@ footer:
 <dependency>
     <groupId>io.github.linpeilie</groupId>
     <artifactId>mapstruct-plus-spring-boot-starter</artifactId>
-    <version>1.5.4</version>
+    <version>1.5.5</version>
 </dependency>
 ```
 
 - gradle
 
 ```groovy
-implementation group: 'io.github.linpeilie', name: 'mapstruct-plus-spring-boot-starter', version: '1.5.4'
+implementation group: 'io.github.linpeilie', name: 'mapstruct-plus-spring-boot-starter', version: '1.5.5'
 ```
 
 Spring Boot 4（JDK 17 及以上）请改用同版本的 `mapstruct-plus-spring-boot4-starter`，不要与上面的 starter 同时引入。详见 [安装](/introduction/install.md)。
 
 ## 更新日志
+
+### 1.5.5
+
+- fix [#182](https://github.com/linpeilie/mapstruct-plus/issues/182) : 修复 record 字段名以 `set` / `is` / `get` 开头时，`@AutoMapping` 将 accessor 名按 JavaBean 前缀裁剪，从而生成重复目标属性映射并导致 MapStruct 编译失败的问题；
 
 ### 1.5.4
 
